@@ -1,0 +1,251 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  text-align: center;
+  width: 100%;
+}
+
+@media (min-width: 1100px) {
+  #root {
+    max-width: none;
+    width: 1500px;
+  }
+}
+
+/* make sizing predictable and avoid padding adding to element width */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.game {
+  /* mobile-first: single column, sidebar stacks below */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+/* card */
+.panel {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* board */
+.board {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+}
+
+/* ensure each cell is square and grows responsively */
+.board > .square {
+  aspect-ratio: 1 / 1;
+  max-height: 60px;
+}
+
+@media (min-width: 540px) {
+  .board {
+    max-width: 520px;
+  }
+
+  .board > .square {
+    max-height: 150px;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1440px) {
+  .board {
+    max-width: 472px;
+  }
+}
+
+/* square */
+.square {
+  background: var(--glass);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 2.4rem;
+  font-weight: 800;
+  user-select: none;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+  position: relative;
+}
+.square:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.16);
+}
+.square.empty:hover::after {
+  content: attr(data-preview);
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.25;
+}
+
+.square.x {
+  color: var(--x-color);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+.square.o {
+  color: var(--o-color);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.square svg {
+  width: 44px;
+  height: 44px;
+}
+.square.empty:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+.square.empty:hover::after {
+  font-size: 1.1rem;
+  opacity: 0.2;
+}
+
+.controls select.btn {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.square.win {
+  outline: 3px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 12px 34px rgba(2, 6, 23, 0.22);
+  transform: scale(1.03);
+}
+
+/* controls */
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.status {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.status .x {
+  color: var(--x-color);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.status .o {
+  color: var(--o-color);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+.sidebar {
+  width: 100%;
+}
+
+.moves {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 40vh;
+  overflow: auto;
+}
+
+/* responsive */
+/* Sidebar switches to side-by-side at tablet/desktop widths */
+@media (min-width: 900px) {
+  .game {
+    /* grid-template-columns: 1fr 300px; */
+    gap: 1.25rem;
+  }
+  /* .board {
+    max-width: 780px;
+  } */
+}
+
+/* Desktop larger */
+@media (min-width: 1100px) {
+  .game {
+    /* grid-template-columns: 1fr 360px; */
+    grid-template-columns: 1fr 320px;
+    gap: 1.5rem;
+  }
+  /* .board {
+    max-width: 620px;
+  } */
+}
+
+/* Small screens: make controls and buttons touch friendly */
+@media (min-width: 1100px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .controls > * {
+    width: 100%;
+  }
+  .controls .btn {
+    width: 100%;
+  }
+}
+/* Small screens: make controls and buttons touch friendly (below sidebar breakpoint) */
+@media (max-width: 874px) {
+  .moves {
+    max-height: 28vh;
+  }
+  .square svg {
+    width: 36px;
+    height: 36px;
+  }
+  .board > .square {
+    min-height: 64px;
+  }
+}

@@ -235,11 +235,23 @@ export default function Game() {
         <div className="controls flex items-start justify-between">
           <div className="max-[800px]:mx-auto">
             <div className="status">
-              {result
-                ? <span>Winner: <span className={result.winner?.toLowerCase()}>{result.winner}</span></span>
-                : isDraw
-                ? "Draw"
-                : <span>Next: <span className={xIsNext ? "x" : "o"}>{xIsNext ? "X" : "O"}</span></span>}
+              {result ? (
+                <span>
+                  Winner:{" "}
+                  <span className={result.winner?.toLowerCase()}>
+                    {result.winner}
+                  </span>
+                </span>
+              ) : isDraw ? (
+                "Draw"
+              ) : (
+                <span>
+                  Next:{" "}
+                  <span className={xIsNext ? "x" : "o"}>
+                    {xIsNext ? "X" : "O"}
+                  </span>
+                </span>
+              )}
             </div>
             <div className="sub">
               Click any cell to place your mark. First to get 3 in a row wins.
@@ -327,7 +339,7 @@ export default function Game() {
           {history.length === 0 && (
             <div className="sub">No moves yet — play to begin!</div>
           )}
-          {history.map((h, idx) => (
+          {history.map((_h, idx) => (
             <button key={idx} className="btn small" onClick={() => jumpTo(idx)}>
               Go to move #{idx + 1}
             </button>
